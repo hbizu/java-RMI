@@ -1,31 +1,40 @@
-# Sistema de Correção Automática de Provas 📚
+# Automated Exam Grading System 📚
 
-## Descrição do Projeto
-Este projeto foi desenvolvido como parte da disciplina de Programação Paralela e Distribuída e consiste em uma aplicação distribuída implementada em Java RMI (Remote Method Invocation) para correção automática de provas fictícias. A aplicação permite que múltiplos clientes se comuniquem com um servidor centralizado, responsável por processar respostas de uma prova com cinco questões de múltipla escolha (A, B, C, D ou E) e calcular a nota final. A persistência de dados é gerenciada por um banco de dados MySQL, que armazena o gabarito das questões e as respostas dos usuários. A interface gráfica, implementada com Java Swing, facilita a interação do usuário com o sistema.
+## Project Description
+Developed as part of the **Parallel and Distributed Programming** course, this project is a distributed application implemented using **Java RMI (Remote Method Invocation)** for the automated grading of mock exams. 
 
-## Funcionalidades Principais
+The application enables multiple clients to communicate with a centralized server responsible for processing exam answers. The exam consists of five multiple-choice questions (A, B, C, D, or E). Data persistence is managed by a **MySQL** database, which stores the answer keys and user submissions. The graphical user interface (GUI), built with **Java Swing**, ensures seamless user interaction.
 
-### Cliente:
+## Core Features
 
-- Interface gráfica para inserção do nome do usuário e respostas das cinco questões.
-- Geração de um arquivo de texto (.txt) contendo as respostas no formato <número da questão>-<resposta> (ex.: 1-A).
-- Envio do arquivo ao servidor e exibição da nota final retornada.
+### 💻 Client
+* **GUI Interface:** Allows users to input their name and select answers for the five questions.
+* **File Generation:** Automatically generates a text file (`.txt`) containing the answers in the format `<question_number>-<answer>` (e.g., `1-A`).
+* **Server Communication:** Sends the file to the server via RMI and displays the returned final grade.
 
-### Servidor:
-- Recebe e valida o arquivo de texto enviado pelo cliente.
-- Consulta o gabarito no banco de dados MySQL para comparar respostas.
-- Calcula a nota final (1 ponto por questão correta, 0 para questões não respondidas ou incorretas).
-- Armazena as respostas do usuário e a nota final no banco de dados.
+### ⚙️ Server
+* **Validation:** Receives and validates the text files sent by clients.
+* **Grading Logic:** Queries the MySQL database for the correct answer key to compare responses.
+* **Scoring:** Calculates the final grade (1 point per correct answer; 0 points for incorrect or unanswered questions).
+* **Data Logging:** Stores user responses and final grades back into the database.
 
-### Banco de Dados:
-- Banco MySQL.
+## Database Schema (MySQL)
 
-#### Tabela gabarito:
-- id_da_questao (int, chave primária): Identificador da questão.
-- resposta_correta (varchar(1)): Resposta correta (A, B, C, D ou E).
+### Table: `gabarito` (Answer Key)
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `id_da_questao` | int (PK) | Question identifier |
+| `resposta_correta` | varchar(1) | The correct answer (A, B, C, D, or E) |
 
-#### Tabela respostas_dos_usuarios:
-- id (int, chave primária, auto-incremento): Identificador único.
-- nome_do_usuario (varchar(50)): Nome do usuário.
-- resposta_q1 a resposta_q5 (varchar(1)): Respostas das questões.
-- nota_final (int): Nota final calculada.
+### Table: `respostas_dos_usuarios` (User Responses)
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `id` | int (PK, AI) | Unique record identifier |
+| `nome_do_usuario` | varchar(50) | User's name |
+| `resposta_q1` to `resposta_q5` | varchar(1) | Individual question responses |
+| `nota_final` | int | The calculated final grade |
+
+## Technologies Used
+* **Java** (RMI & Swing)
+* **MySQL** (Database)
+* **JDBC** (Database Connection)
